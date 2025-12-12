@@ -1,0 +1,52 @@
+<%- include('layout', { pageTitle: 'Edit Workout' }) %>
+
+<div class="page">
+  <div class="card">
+    <div class="container">
+      <h1><%= shopData.shopName %>: Edit Workout Log #<%= workout.id %></h1>
+      
+      <% if (typeof errors !== 'undefined' && errors) { %>
+        <ul style="color:red; list-style-type: none; padding-left: 0;">
+          <% errors.forEach(function(error){ %>
+            <li>⚠️ <%= error.msg %></li>
+          <% }); %>
+        </ul>
+      <% } %>
+
+      <form action="/workouts/edit/<%= workout.id %>" method="post" autocomplete="off">
+        <p>
+          <label for="activity_type">Activity Type:</label>
+          <input id="activity_type" name="activity_type" type="text" 
+                 value="<%= workout.activity_type %>" 
+                 required placeholder="e.g., Running, Cycling">
+        </p>
+        <p>
+          <label for="duration_mins">Duration (minutes):</label>
+          <input id="duration_mins" name="duration_mins" type="number" min="1"
+                 value="<%= workout.duration_mins %>"
+                 required placeholder="e.g., 45">
+        </p>
+        <p>
+          <label for="calories_burned">Calories Burned (optional):</label>
+          <input id="calories_burned" name="calories_burned" type="number" min="1"
+                 value="<%= workout.calories_burned || '' %>"
+                 placeholder="e.g., 300">
+        </p>
+        <p>
+          <label for="log_date">Date:</label>
+          <input id="log_date" name="log_date" type="date" 
+                 value="<%= new Date(workout.log_date).toISOString().substring(0, 10) %>"
+                 required>
+        </p>
+
+        <div class="actions">
+          <button type="submit">Update Workout</button>
+        </div>
+      </form>
+
+      <p><a href="/workouts/list">Back to Workouts List</a></p>
+    </div>
+  </div>
+</div>
+
+<%- include('footer') %>

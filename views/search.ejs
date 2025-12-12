@@ -1,0 +1,36 @@
+<%- include('layout', { pageTitle: 'Search Workouts' }) %>
+
+<div class="page">
+  <div class="card">
+    <div class="container">
+      <h1><%= pageTitle %></h1>
+
+      <form action="/search" method="GET">
+        <label for="search_term">Search Activity (e.g., Running):</label>
+        <input type="text" id="search_term" name="term" value="<%= searchTerm %>" required>
+        <button type="submit">Search</button>
+      </form>
+      
+      <h2>Results for: "<%= searchTerm %>"</h2>
+
+      <% if (results && results.length > 0) { %>
+        <ul>
+          <% results.forEach(function(workout) { %>
+            <li>
+              <strong><%= workout.activity %></strong>:
+              <%= workout.duration %> minutes,
+              Burned <%= workout.calories_burned %> kcal
+              on <%= workout.workout_date %>
+            </li>
+          <% }); %>
+        </ul>
+      <% } else if (searchTerm) { %>
+        <p>No workouts found matching the term "<strong><%= searchTerm %></strong>".</p>
+      <% } else { %>
+        <p>Enter an activity name above to search your logged workouts.</p>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('footer') %>

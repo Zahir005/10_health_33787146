@@ -1,0 +1,10 @@
+home=https://www.doc.gold.ac.uk/usr/239/
+about=https://www.doc.gold.ac.uk/usr/239/about
+register=https://www.doc.gold.ac.uk/usr/239/register
+login=https://www.doc.gold.ac.uk/usr/239/login
+log_workout=https://www.doc.gold.ac.uk/usr/239/workouts/log
+list_workouts=https://www.doc.gold.ac.uk/usr/239/workouts/list
+search_workouts=https://www.doc.gold.ac.uk/usr/239/search
+reports=https://www.doc.gold.ac.uk/usr/239/workouts/reports
+nutrition=https://www.doc.gold.ac.uk/usr/239/nutrition
+api_workouts=https://www.doc.gold.ac.uk/usr/239/api/workouts

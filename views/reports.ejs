@@ -1,0 +1,34 @@
+<%- include('layout', { pageTitle: 'Fitness Summary Report' }) %>
+
+<div class="page">
+  <div class="card">
+    <div class="container">
+      <h1>Fitness Summary Report</h1>
+
+      <h2>Last 30 Days Summary</h2>
+      <div class="card">
+        <h3>Total Calories Burned</h3>
+        <p style="font-size: 2em; color: #4CAF50;">
+          <%= totalCalories.toLocaleString() %> kcal
+        </p>
+      </div>
+
+      <h2>Top 3 Activities</h2>
+      <% if (topActivities.length > 0) { %>
+        <ol>
+          <% topActivities.forEach(activity => { %>
+            <li>
+              <strong><%= activity.activity_type %></strong> — <%= activity.activity_count %> sessions
+            </li>
+          <% }) %>
+        </ol>
+      <% } else { %>
+        <p>No workouts logged yet.</p>
+      <% } %>
+
+      <p><a href="/workouts/list">Back to Workouts List</a></p>
+    </div>
+  </div>
+</div>
+
+<%- include('footer') %>

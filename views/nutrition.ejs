@@ -1,0 +1,39 @@
+<%- include('layout', { pageTitle: 'Nutrition Facts Finder' }) %>
+
+<div class="page">
+  <div class="card">
+    <div class="container">
+      <h1>Nutrition Facts Finder (External API)</h1>
+      <p>Look up nutrition facts for a food item.</p>
+
+      <form method="GET" action="/nutrition">
+        <label for="food">Food Item:</label>
+        <input
+          type="text"
+          id="food"
+          name="food"
+          value="<%= typeof foodQuery !== 'undefined' ? foodQuery : 'Protein' %>"
+          required
+        />
+        <button type="submit">Search Nutrition</button>
+      </form>
+
+      <% if (typeof errorMsg !== "undefined" && errorMsg) { %>
+        <p style="color: red;"><strong>Error:</strong> <%= errorMsg %></p>
+      <% } else if (nutritionData) { %>
+        <h2>Nutrition for: <%= nutritionData.label %></h2>
+        <div style="border: 1px solid #4b5563; padding: 15px; margin-top: 10px;">
+          <p><strong>Energy (Kcal):</strong> <%= nutritionData.nutrients.ENERC_KCAL %> kcal</p>
+          <p><strong>Protein:</strong> <%= nutritionData.nutrients.PROCNT %> g</p>
+          <p><strong>Fat:</strong> <%= nutritionData.nutrients.FAT %> g</p>
+          <p><strong>Carbohydrate:</strong> <%= nutritionData.nutrients.CHOCDF %> g</p>
+          <p><strong>Fiber:</strong> <%= nutritionData.nutrients.FIBTG %> g</p>
+        </div>
+      <% } %>
+
+      <p style="margin-top: 20px;"><a href="/">Back to Home</a></p>
+    </div>
+  </div>
+</div>
+
+<%- include('footer') %>

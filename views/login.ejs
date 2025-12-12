@@ -1,0 +1,29 @@
+<%- include('layout', { pageTitle: 'Login' }) %>
+
+<div class="page">
+  <div class="card">
+    <div class="container">
+      <h1><%= pageTitle %></h1>
+
+      <% if (error) { %>
+        <p style="color: red; font-weight: bold;">Login Failed: <%= error %></p>
+      <% } %>
+
+      <form action="/login" method="POST">
+        <div>
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit">Log In</button>
+      </form>
+      
+      <p>Use the compulsory default credentials: <strong>gold</strong> / <strong>smiths</strong></p>
+    </div>
+  </div>
+</div>
+
+<%- include('footer') %>
