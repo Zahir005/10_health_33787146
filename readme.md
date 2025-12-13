@@ -156,5 +156,7 @@ SQL queries are parameterised
 Sensitive configuration stored in environment variables
 Login attempts are audited
 Default User (for marking)
+
+CSS does work, however will need to control/command + shift + R to load the css or else the page is normal without css.
 Username: gold
 Password: smiths
