@@ -38,7 +38,7 @@ app.use((req, res, next) => {
 // Sessions for login
 app.use(
   session({
-    secret: "zahirs-fitness-secret", 
+    secret: process.env.SESSION_SECRET || "dev-only-change-me", 
     resave: false,
     saveUninitialized: false,
   })
