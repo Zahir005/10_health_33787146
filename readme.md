@@ -100,7 +100,7 @@ To avoid hard-coding sensitive configuration such as database credentials and AP
 1. Create a .env file in the project root
 HEALTH_HOST=localhost
 HEALTH_USER=health_app
-HEALTH_PASSWORD=qwertyuiop
+HEALTH_PASSWORD=your_db_password
 HEALTH_DATABASE=health
 HEALTH_BASE_PATH=http://localhost:8000
 
@@ -158,5 +158,4 @@ Login attempts are audited
 Default User (for marking)
 
 CSS does work, however will need to control/command + shift + R to load the css or else the page is normal without css.
-Username: gold
-Password: smiths
+A default test user is created by insert_test_data.sql.
