@@ -8,7 +8,7 @@ const mysql = require('mysql');
 // Read config from environment, with sensible defaults for the VM
 const DB_HOST = process.env.HEALTH_HOST || 'localhost';
 const DB_USER = process.env.HEALTH_USER || 'health_app';
-const DB_PASSWORD = process.env.HEALTH_PASSWORD || 'qwertyuiop';
+const DB_PASSWORD = process.env.HEALTH_PASSWORD;
 const DB_NAME = process.env.HEALTH_DATABASE || 'health';
 
 
